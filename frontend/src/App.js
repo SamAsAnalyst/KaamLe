@@ -61,7 +61,7 @@ function App() {
     try {
       const params = new URLSearchParams();
       if (selectedLocation) params.append('location', selectedLocation);
-      if (selectedCategory) params.append('category', selectedCategory);
+      if (selectedCategory && selectedCategory !== 'all') params.append('category', selectedCategory);
 
       const response = await axios.get(`${API_BASE_URL}/api/workers?${params}`);
       setWorkers(response.data.workers);
